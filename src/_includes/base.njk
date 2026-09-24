@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if pageTitle %}{{ pageTitle }} – {% endif %}{{ site.shortName }}</title>
+    <link rel="icon" type="image/png" href="/images/GTIF_Logo_v2.png">
+    <meta property="og:title" content="{% if pageTitle %}{{ pageTitle }} – {{ site.shortName }}{% else %}{{ site.shortName }} – {{ site.name }}{% endif %}">
+    <meta property="og:description" content="{{ site.tagline }}">
+    <meta property="og:image" content="/images/GTIF_Logo_Black.png">
+    <link rel="stylesheet" href="/style.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+
+    <div id="hero"{% if heroHeight %} style="height: {{ heroHeight }};"{% endif %}>
+        <div id="top">
+            <div id="logo"><a href="/index.html"><img src="/images/GTIF_Website_Logo.png" alt="{{ site.shortName }}"></a></div>
+            <div id="menu">
+                {%- set navItems = [["Home", "/index.html"], ["About", "/about.html"], ["Team", "/team.html"], ["Contact", "/contact.html"]] %}
+                {%- for item in navItems %}
+                <a href="{{ item[1] }}"{% if page.url == item[1] or (item[1] == "/index.html" and page.url == "/") %} aria-current="page"{% endif %}>{{ item[0] }}</a>
+                {%- endfor %}
+                <a href="{{ site.applyUrl }}" target="_blank" rel="noopener">Apply</a>
+            </div>
+        </div>
+{% block hero %}{% endblock %}
+    </div>
+
+{% block main %}{% endblock %}
+
+    <div id="footer">
+        {%- for line in site.footer %}
+        <p>{{ line }}</p>
+        {%- endfor %}
+    </div>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

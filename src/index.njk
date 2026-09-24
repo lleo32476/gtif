@@ -1,0 +1,19 @@
+---
+permalink: /index.html
+---
+{% extends "base.njk" %}
+
+{% block hero %}
+        <div id="slogan">
+            <h2>{{ home.heroTitle }}</h2>
+            <p>{{ home.heroSubtitle }}</p>
+        </div>
+{% endblock %}
+
+{% block main %}
+    <div id="about-strip">
+        <h2>{{ home.introHeading }}</h2>
+        <p>{{ home.introText }}</p>
+        <a id="apply-btn" href="{{ site.applyUrl }}" target="_blank" rel="noopener">{{ home.buttonLabel }}</a>
+    </div>
+{% endblock %}

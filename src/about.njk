@@ -1,0 +1,439 @@
+---
+permalink: /about.html
+pageTitle: About
+heroHeight: 44vh
+---
+{% extends "base.njk" %}
+
+{% macro split(id, bg, s) %}
+    <div class="section {{ bg }} reveal" id="{{ id }}">
+        <div class="section-inner split">
+            <div class="split-label">
+                <p class="eyebrow">{{ s.eyebrow }}</p>
+                <h2>{{ s.heading }}</h2>
+            </div>
+            <div class="split-body">
+                {%- for para in s.text | paragraphs %}
+                <p>{{ para }}</p>
+                {%- endfor %}
+            </div>
+        </div>
+    </div>
+{% endmacro %}
+
+{% block head %}
+<style>
+
+:root {
+    --navy: #041E42;
+    --navy-deep: #02152E;
+    --navy-lift: #0A2B54;
+    --gold: #C8973A;
+    --gold-soft: rgba(200, 151, 58, 0.35);
+    --paper: #f8f6f2;
+    --ink: rgba(0, 0, 0, 0.68);
+    --ink-soft: rgba(0, 0, 0, 0.55);
+    --white-ink: rgba(255, 255, 255, 0.72);
+    --white-soft: rgba(255, 255, 255, 0.55);
+    --hairline-dark: rgba(0, 0, 0, 0.08);
+    --hairline-light: rgba(255, 255, 255, 0.14);
+    --pad-y: 100px;
+    --pad-x: 100px;
+    --measure: 640px;
+}
+
+#about-slogan {
+    position: absolute;
+    bottom: 48px;
+    left: 40px;
+    color: white;
+}
+
+#about-slogan .eyebrow {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+#about-slogan h2 {
+    font-size: 3.2rem;
+    font-weight: bold;
+    line-height: 1.1;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+#about-slogan > p:not(.eyebrow) {
+    font-size: 1.1rem;
+    margin-top: 14px;
+    max-width: 560px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    letter-spacing: 0.03em;
+    color: rgba(255,255,255,0.85);
+}
+
+.section {
+    padding: var(--pad-y) var(--pad-x);
+}
+
+.section-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+}
+
+.bg-white  { background: #fff; }
+.bg-paper  { background: var(--paper); }
+.bg-navy   { background: var(--navy); }
+.bg-deep   { background: var(--navy-deep); }
+
+.eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.split {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+}
+
+.split-label {
+    flex: 1;
+    max-width: 280px;
+}
+
+.split-label h2 {
+    font-size: 2rem;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+.split-body {
+    flex: 2;
+}
+
+.split-body p {
+    font-size: 1.02rem;
+    line-height: 1.9;
+    color: var(--ink);
+    max-width: var(--measure);
+}
+
+.split-body p + p {
+    margin-top: 1.2em;
+}
+
+.bg-navy .split-label h2,
+.bg-deep .split-label h2 {
+    color: #fff;
+}
+
+.bg-navy .split-body p,
+.bg-deep .split-body p {
+    color: var(--white-ink);
+}
+
+#mission-vision .section-inner {
+    display: flex;
+    gap: 60px;
+}
+
+.statement {
+    flex: 1;
+    border-left: 2px solid var(--gold);
+    padding-left: 28px;
+}
+
+.statement h3 {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+}
+
+.statement p {
+    font-size: 1.1rem;
+    color: #fff;
+    line-height: 1.75;
+}
+
+#what-we-do h2 {
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 50px;
+}
+
+#what-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.what-card {
+    background: var(--paper);
+    border: 1px solid var(--hairline-dark);
+    border-top: 2px solid var(--gold-soft);
+    padding: 30px 26px;
+    transition: border-top-color 0.25s ease, transform 0.25s ease;
+}
+
+.what-card:hover {
+    border-top-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.what-card h4 {
+    font-size: 0.84rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.what-card p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+}
+
+#training h2 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 60px;
+}
+
+#process-steps {
+    display: flex;
+    border-top: 2px solid var(--gold);
+    margin-bottom: 56px;
+}
+
+.process-step {
+    flex: 1;
+    position: relative;
+    padding: 36px 28px 32px;
+    border-right: 1px solid var(--hairline-light);
+}
+
+.process-step:last-child {
+    border-right: none;
+}
+
+.process-step:nth-child(even) {
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.process-step::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 28px;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+}
+
+.process-step .step-num {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.process-step h4 {
+    font-size: 1.05rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.process-step .step-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--white-soft);
+}
+
+#training-body p {
+    font-size: 1.02rem;
+    line-height: 1.9;
+    color: var(--white-ink);
+    max-width: 760px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .what-card,
+    .what-card:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+    :root {
+        --pad-y: 64px;
+        --pad-x: 24px;
+    }
+
+    #about-slogan {
+        left: 24px;
+        right: 24px;
+        bottom: 40px;
+    }
+
+    #about-slogan h2 {
+        font-size: 2rem;
+    }
+
+    #about-slogan > p:not(.eyebrow) {
+        font-size: 0.95rem;
+    }
+
+    .split {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .split-label {
+        max-width: 100%;
+    }
+
+    #mission-vision .section-inner {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    #what-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #process-steps {
+        flex-direction: column;
+        border-top: none;
+        border-left: 2px solid var(--gold);
+    }
+
+    .process-step {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline-light);
+        padding: 28px 24px;
+    }
+
+    .process-step:last-child {
+        border-bottom: none;
+    }
+
+    .process-step::before {
+        top: 34px;
+        left: -6px;
+    }
+}
+
+</style>
+{% endblock %}
+
+{% block hero %}
+        <div id="about-slogan">
+            <h2>{{ about.heroTitle }}</h2>
+            <p>{{ about.heroSubtitle }}</p>
+        </div>
+{% endblock %}
+
+{% block main %}
+{{ split("who-we-are", "bg-white", about.whoWeAre) }}
+
+    <div class="section bg-navy reveal" id="mission-vision">
+        <div class="section-inner">
+            <div class="statement">
+                <h3>Mission</h3>
+                <p>{{ about.mission }}</p>
+            </div>
+            <div class="statement">
+                <h3>Vision</h3>
+                <p>{{ about.vision }}</p>
+            </div>
+        </div>
+    </div>
+
+{{ split("why-gtif", "bg-paper", about.whyGtif) }}
+
+{{ split("why-tech", "bg-deep", about.whyTech) }}
+
+    <div class="section bg-white reveal" id="what-we-do">
+        <div class="section-inner">
+            <p class="eyebrow">{{ about.activities.eyebrow }}</p>
+            <h2>{{ about.activities.heading }}</h2>
+            <div id="what-grid">
+                {%- for card in about.activities.cards %}
+                <div class="what-card">
+                    <h4>{{ card.title }}</h4>
+                    <p>{{ card.text }}</p>
+                </div>
+                {%- endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="section bg-navy reveal" id="training">
+        <div class="section-inner">
+            <p class="eyebrow">{{ about.training.eyebrow }}</p>
+            <h2>{{ about.training.heading }}</h2>
+            <div id="process-steps">
+                {%- for step in about.training.steps %}
+                <div class="process-step">
+                    <p class="step-num">Phase {{ "0" if loop.index < 10 }}{{ loop.index }}</p>
+                    <h4>{{ step.title }}</h4>
+                    <p class="step-desc">{{ step.text }}</p>
+                </div>
+                {%- endfor %}
+            </div>
+            <div id="training-body">
+                {%- for para in about.training.text | paragraphs %}
+                <p>{{ para }}</p>
+                {%- endfor %}
+            </div>
+        </div>
+    </div>
+
+{{ split("community", "bg-paper", about.community) }}
+{% endblock %}
+
+{% block scripts %}
+    <script>
+    (function () {
+        var sections = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+            sections.forEach(function (s) { s.classList.add('is-visible'); });
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        sections.forEach(function (s) { observer.observe(s); });
+    })();
+    </script>
+{% endblock %}

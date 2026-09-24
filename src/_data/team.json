@@ -1,0 +1,30 @@
+{
+  "execTabLabel": "Executive Board",
+  "execLabel": "Leadership",
+  "execTitle": "Meet the Founders",
+  "execMembers": [
+    {
+      "name": "Ricky",
+      "role": "Co-Founder",
+      "photo": "/images/Roncallo_Ricardo_132-_783-retouched.jpeg",
+      "photoPosition": "",
+      "details": [
+        "Investment Banking Summer Analyst at BMO Capital Markets",
+        "Georgetown MSB'27"
+      ]
+    },
+    {
+      "name": "Artur",
+      "role": "Co-Founder",
+      "photo": "/images/Art.jpeg",
+      "photoPosition": "center 60%",
+      "details": [
+        "Incoming Investment Banking Summer Analyst at Lincoln International",
+        "Georgetown MSB'28"
+      ]
+    }
+  ],
+  "advisoryTabLabel": "Advisory",
+  "advisoryMembers": [],
+  "advisoryEmptyText": "Advisory board coming soon."
+}

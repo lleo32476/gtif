@@ -1,0 +1,113 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Editors log in at https://app.pagescms.org and edit these files through forms.
+
+media:
+  input: src/images
+  output: /images
+
+content:
+  - name: site
+    label: Site Settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: name, label: Organization name, type: string, required: true }
+      - { name: shortName, label: Short name, type: string, required: true, description: Shown in browser tabs, e.g. "GTIF" }
+      - { name: tagline, label: Tagline, type: string, description: Used when links to the site are shared }
+      - { name: applyUrl, label: Apply link, type: string, required: true, description: Where the "Apply" menu link and "Apply Now" button go }
+      - { name: footer, label: Footer lines, type: string, list: true }
+
+  - name: home
+    label: Home Page
+    type: file
+    path: src/_data/home.json
+    format: json
+    fields:
+      - { name: heroTitle, label: Big headline, type: string }
+      - { name: heroSubtitle, label: Subheadline, type: string }
+      - { name: introHeading, label: Intro heading, type: string }
+      - { name: introText, label: Intro text, type: text }
+      - { name: buttonLabel, label: Apply button text, type: string }
+
+  - name: about
+    label: About Page
+    type: file
+    path: src/_data/about.json
+    format: json
+    fields:
+      - { name: heroTitle, label: Big headline, type: string }
+      - { name: heroSubtitle, label: Subheadline, type: text }
+      - name: whoWeAre
+        label: Who We Are
+        type: object
+        fields: &splitSection
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text, description: Leave a blank line between paragraphs }
+      - { name: mission, label: Mission, type: text }
+      - { name: vision, label: Vision, type: text }
+      - { name: whyGtif, label: Why GTIF Exists, type: object, fields: *splitSection }
+      - { name: whyTech, label: Why Technology Investing, type: object, fields: *splitSection }
+      - name: activities
+        label: What We Do
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - name: cards
+            label: Activity cards
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Description, type: text }
+      - name: training
+        label: Training & Investment Process
+        type: object
+        fields:
+          - { name: eyebrow, label: Small label, type: string }
+          - { name: heading, label: Heading, type: string }
+          - name: steps
+            label: Phases
+            description: Numbered automatically (Phase 01, 02, ...)
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Description, type: text }
+          - { name: text, label: Text below phases, type: text, description: Leave a blank line between paragraphs }
+      - { name: community, label: Community & Culture, type: object, fields: *splitSection }
+
+  - name: team
+    label: Team Page
+    type: file
+    path: src/_data/team.json
+    format: json
+    fields:
+      - { name: execTabLabel, label: First tab name, type: string }
+      - { name: execLabel, label: Small label, type: string }
+      - { name: execTitle, label: Heading, type: string }
+      - name: execMembers
+        label: Executive board members
+        type: object
+        list: true
+        fields: &member
+          - { name: name, label: Name, type: string, required: true }
+          - { name: role, label: Role, type: string }
+          - { name: photo, label: Photo, type: image }
+          - { name: photoPosition, label: Photo crop position (optional), type: string, description: 'Adjusts which part of the photo shows, e.g. "center 60%". Leave blank if unsure.' }
+          - { name: details, label: Bullet points, type: string, list: true }
+      - { name: advisoryTabLabel, label: Second tab name, type: string }
+      - { name: advisoryMembers, label: Advisory board members, type: object, list: true, fields: *member }
+      - { name: advisoryEmptyText, label: Message when advisory board is empty, type: string }
+
+  - name: contact
+    label: Contact Page
+    type: file
+    path: src/_data/contact.json
+    format: json
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: formspreeUrl, label: Formspree form URL (advanced), type: string, description: Where contact form submissions are sent. Only change if you set up a new Formspree form. }

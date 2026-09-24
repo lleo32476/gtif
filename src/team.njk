@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Team – GTIF</title>
-<link rel="icon" type="image/png" href="GTIF_Logo_v2.png">
-<meta property="og:title" content="Team – GTIF">
-<meta property="og:description" content="Training the next generation of technology investors.">
-<meta property="og:image" content="GTIF_Logo_Black.png">
-<link rel="stylesheet" href="style.css">
+---
+permalink: /team.html
+pageTitle: Team
+heroHeight: 40vh
+---
+{% extends "base.njk" %}
+
+{% macro memberCard(m) %}
+<div class="member-card">
+<div class="member-header">
+<img class="member-photo"{% if m.photoPosition %} style="object-position: {{ m.photoPosition }};"{% endif %} src="{{ m.photo }}" alt="{{ m.name }}">
+<div class="member-info">
+<div class="member-name">{{ m.name }}</div>
+<div class="member-role">{{ m.role }}</div>
+</div>
+</div>
+{%- if m.details and m.details.length %}
+<div class="member-dropdown">
+<div class="member-dropdown-inner">
+{%- for d in m.details %}
+<div class="detail-line">
+<span class="dot">·</span>
+<span>{{ d }}</span>
+</div>
+{%- endfor %}
+</div>
+</div>
+{%- endif %}
+</div>
+{% endmacro %}
+
+{% block head %}
 <style>
 
 #team-tabs {
@@ -51,7 +72,7 @@ min-height: 50vh;
 display: block;
 }
 
-#exec-page {
+#exec-page, #advisory-members {
 padding: 70px 60px;
 }
 
@@ -72,7 +93,7 @@ margin-bottom: 50px;
 font-weight: bold;
 }
 
-#members-grid {
+.members-grid {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
 gap: 24px;
@@ -165,7 +186,7 @@ font-family: Georgia, serif;
 }
 
 @media (max-width: 1100px) {
-#members-grid {
+.members-grid {
 grid-template-columns: repeat(2, 1fr);
 }
 }
@@ -175,11 +196,11 @@ grid-template-columns: repeat(2, 1fr);
 padding: 0 16px;
 }
 
-#exec-page {
+#exec-page, #advisory-members {
 padding: 44px 24px;
 }
 
-#members-grid {
+.members-grid {
 grid-template-columns: 1fr;
 }
 
@@ -189,98 +210,47 @@ padding: 60px 24px;
 }
 
 </style>
-</head>
-<body>
+{% endblock %}
 
-<div id="hero" style="height: 40vh;">
-    <div id="top">
-        <div id="logo"><a href="index.html"><img src="GTIF_Website_Logo.png" alt="GTIF"></a></div>
-        <div id="menu">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="team.html" style="color: #C8973A;">Team</a>
-            <a href="contact.html">Contact</a>
-                <a href="https://forms.gle/vr3A9FkrPNzFuDDL7" target="_blank" rel="noopener">Apply</a>
-        </div>
-    </div>
-</div>
-
+{% block main %}
 <div id="team-tabs">
-<div class="team-tab active" onclick="switchTab('exec', this)">Executive Board</div>
-<div class="team-tab" onclick="switchTab('advisory', this)">Advisory</div>
+<div class="team-tab active" onclick="switchTab('exec', this)">{{ team.execTabLabel }}</div>
+<div class="team-tab" onclick="switchTab('advisory', this)">{{ team.advisoryTabLabel }}</div>
 </div>
 
 <div id="exec-page" class="team-page active">
-<p class="section-label">Leadership</p>
-<h2 class="section-title">Meet the Founders</h2>
+<p class="section-label">{{ team.execLabel }}</p>
+<h2 class="section-title">{{ team.execTitle }}</h2>
 
-<div id="members-grid">
-
-<div class="member-card" id="card-ricky">
-<div class="member-header">
-<img class="member-photo" src="Roncallo_Ricardo_132-_783-retouched.jpeg" alt="Ricky">
-<div class="member-info">
-<div class="member-name">Ricky</div>
-<div class="member-role">Co-Founder</div>
-</div>
-</div>
-<div class="member-dropdown">
-<div class="member-dropdown-inner">
-<div class="detail-line">
-<span class="dot">·</span>
-<span>Investment Banking Summer Analyst at BMO Capital Markets</span>
-</div>
-<div class="detail-line">
-<span class="dot">·</span>
-<span>Georgetown MSB'27</span>
-</div>
-</div>
+<div class="members-grid">
+{%- for m in team.execMembers %}
+{{ memberCard(m) }}
+{%- endfor %}
 </div>
 </div>
 
-<div class="member-card" id="card-artur">
-<div class="member-header">
-<img class="member-photo" style="object-position: center 60%;" src="Art.jpeg" alt="Artur">
-<div class="member-info">
-<div class="member-name">Artur</div>
-<div class="member-role">Co-Founder</div>
+{%- if team.advisoryMembers and team.advisoryMembers.length %}
+<div id="advisory-members" class="team-page">
+<div class="members-grid">
+{%- for m in team.advisoryMembers %}
+{{ memberCard(m) }}
+{%- endfor %}
 </div>
 </div>
-<div class="member-dropdown">
-<div class="member-dropdown-inner">
-<div class="detail-line">
-<span class="dot">·</span>
-<span>Incoming Investment Banking Summer Analyst at Lincoln International</span>
-</div>
-<div class="detail-line">
-<span class="dot">·</span>
-<span>Georgetown MSB'28</span>
-</div>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-
+{%- else %}
 <div id="advisory-page" class="team-page">
-<p>Advisory board coming soon.</p>
+<p>{{ team.advisoryEmptyText }}</p>
 </div>
+{%- endif %}
+{% endblock %}
 
-<div id="footer">
-<p>© 2026 Georgetown Technology Investment Fund</p>
-<p>Georgetown University · Washington, D.C.</p>
-</div>
-
+{% block scripts %}
 <script>
 function switchTab(page, el) {
 document.querySelectorAll('.team-tab').forEach(t => t.classList.remove('active'));
 el.classList.add('active');
 document.querySelectorAll('.team-page').forEach(p => p.classList.remove('active'));
-const target = page === 'exec' ? 'exec-page' : 'advisory-page';
-document.getElementById(target).classList.add('active');
+document.querySelectorAll('.team-page')[page === 'exec' ? 0 : 1].classList.add('active');
 }
 </script>
-
-</body>
-</html>
+{% endblock %}
