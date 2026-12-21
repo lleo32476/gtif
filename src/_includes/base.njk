@@ -13,7 +13,7 @@
 </head>
 <body>
 
-    <div id="hero"{% if heroHeight %} style="height: {{ heroHeight }};"{% endif %}>
+    <div id="hero" style="{% if site.heroImage %}background-image: url('{{ site.heroImage }}');{% endif %}{% if heroHeight %} height: {{ heroHeight }};{% endif %}">
         <div id="top">
             <div id="logo"><a href="/index.html"><img src="/images/GTIF_Website_Logo.png" alt="{{ site.shortName }}"></a></div>
             <div id="menu">

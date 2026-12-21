@@ -13,9 +13,7 @@ heroHeight: 44vh
                 <h2>{{ s.heading }}</h2>
             </div>
             <div class="split-body">
-                {%- for para in s.text | paragraphs %}
-                <p>{{ para }}</p>
-                {%- endfor %}
+                {{ s.text | safe }}
             </div>
         </div>
     </div>
@@ -123,6 +121,27 @@ heroHeight: 44vh
 
 .split-body p + p {
     margin-top: 1.2em;
+}
+
+/* Formatting from the CMS text editor */
+.split-body ul,
+.split-body ol,
+#training-body ul,
+#training-body ol {
+    margin: 1em 0 1em 1.4em;
+    line-height: 1.9;
+    color: var(--ink);
+}
+
+.bg-navy .split-body ul, .bg-navy .split-body ol,
+.bg-deep .split-body ul, .bg-deep .split-body ol,
+#training-body ul, #training-body ol {
+    color: var(--white-ink);
+}
+
+.split-body a,
+#training-body a {
+    color: var(--gold);
 }
 
 .bg-navy .split-label h2,
@@ -407,9 +426,7 @@ heroHeight: 44vh
                 {%- endfor %}
             </div>
             <div id="training-body">
-                {%- for para in about.training.text | paragraphs %}
-                <p>{{ para }}</p>
-                {%- endfor %}
+                {{ about.training.text | safe }}
             </div>
         </div>
     </div>

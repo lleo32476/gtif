@@ -1,22 +1,44 @@
 # Pages CMS configuration — https://pagescms.org/docs/configuration/
 # Editors log in at https://app.pagescms.org and edit these files through forms.
+# Sidebar order below = order editors see. Most-edited pages first.
 
 media:
   input: src/images
   output: /images
 
 content:
-  - name: site
-    label: Site Settings
+  - name: team
+    label: Team
     type: file
-    path: src/_data/site.json
+    path: src/_data/team.json
     format: json
     fields:
-      - { name: name, label: Organization name, type: string, required: true }
-      - { name: shortName, label: Short name, type: string, required: true, description: Shown in browser tabs, e.g. "GTIF" }
-      - { name: tagline, label: Tagline, type: string, description: Used when links to the site are shared }
-      - { name: applyUrl, label: Apply link, type: string, required: true, description: Where the "Apply" menu link and "Apply Now" button go }
-      - { name: footer, label: Footer lines, type: string, list: true }
+      - name: execMembers
+        label: Executive board
+        description: Drag to reorder. Click "Add an entry" to add a new person.
+        type: object
+        list: true
+        fields: &member
+          - { name: name, label: Name, type: string, required: true }
+          - { name: role, label: Role, type: string, description: 'e.g. "Co-Founder" or "VP of Research"' }
+          - { name: photo, label: Photo, type: image, description: Square-ish headshots work best. }
+          - name: photoPosition
+            label: Photo crop
+            description: If heads are getting cut off, try "Show more of the top".
+            type: select
+            options:
+              values:
+                - { value: "center", label: Center (default) }
+                - { value: "center 20%", label: Show more of the top }
+                - { value: "center 60%", label: Slightly lower }
+                - { value: "center 80%", label: Show more of the bottom }
+          - { name: details, label: Bullet points, type: string, list: true, description: Jobs, school and class year, etc. }
+      - { name: advisoryMembers, label: Advisory board, type: object, list: true, fields: *member }
+      - { name: advisoryEmptyText, label: Message shown when the advisory board is empty, type: string }
+      - { name: execTabLabel, label: First tab name, type: string }
+      - { name: execLabel, label: Small gold label above heading, type: string }
+      - { name: execTitle, label: Heading, type: string }
+      - { name: advisoryTabLabel, label: Second tab name, type: string }
 
   - name: home
     label: Home Page
@@ -24,11 +46,11 @@ content:
     path: src/_data/home.json
     format: json
     fields:
-      - { name: heroTitle, label: Big headline, type: string }
-      - { name: heroSubtitle, label: Subheadline, type: string }
-      - { name: introHeading, label: Intro heading, type: string }
-      - { name: introText, label: Intro text, type: text }
-      - { name: buttonLabel, label: Apply button text, type: string }
+      - { name: heroTitle, label: Big headline, type: string, description: Large white text over the header photo }
+      - { name: heroSubtitle, label: Line under the headline, type: string }
+      - { name: introHeading, label: Section heading, type: string, description: The heading below the header photo }
+      - { name: introText, label: Section text, type: text }
+      - { name: buttonLabel, label: Apply button text, type: string, description: The link itself is in Site Settings }
 
   - name: about
     label: About Page
@@ -36,27 +58,28 @@ content:
     path: src/_data/about.json
     format: json
     fields:
-      - { name: heroTitle, label: Big headline, type: string }
-      - { name: heroSubtitle, label: Subheadline, type: text }
+      - { name: heroTitle, label: Big headline, type: string, description: Large white text over the header photo }
+      - { name: heroSubtitle, label: Line under the headline, type: text }
       - name: whoWeAre
         label: Who We Are
         type: object
         fields: &splitSection
-          - { name: eyebrow, label: Small label, type: string }
+          - { name: eyebrow, label: Small gold label, type: string }
           - { name: heading, label: Heading, type: string }
-          - { name: text, label: Text, type: text, description: Leave a blank line between paragraphs }
-      - { name: mission, label: Mission, type: text }
-      - { name: vision, label: Vision, type: text }
+          - { name: text, label: Text, type: rich-text }
+      - { name: mission, label: Mission statement, type: text }
+      - { name: vision, label: Vision statement, type: text }
       - { name: whyGtif, label: Why GTIF Exists, type: object, fields: *splitSection }
       - { name: whyTech, label: Why Technology Investing, type: object, fields: *splitSection }
       - name: activities
-        label: What We Do
+        label: What We Do (cards)
         type: object
         fields:
-          - { name: eyebrow, label: Small label, type: string }
+          - { name: eyebrow, label: Small gold label, type: string }
           - { name: heading, label: Heading, type: string }
           - name: cards
-            label: Activity cards
+            label: Cards
+            description: Drag to reorder. Shown three per row.
             type: object
             list: true
             fields:
@@ -66,41 +89,18 @@ content:
         label: Training & Investment Process
         type: object
         fields:
-          - { name: eyebrow, label: Small label, type: string }
+          - { name: eyebrow, label: Small gold label, type: string }
           - { name: heading, label: Heading, type: string }
           - name: steps
             label: Phases
-            description: Numbered automatically (Phase 01, 02, ...)
+            description: Numbered automatically (Phase 01, 02, ...). Drag to reorder.
             type: object
             list: true
             fields:
               - { name: title, label: Title, type: string }
               - { name: text, label: Description, type: text }
-          - { name: text, label: Text below phases, type: text, description: Leave a blank line between paragraphs }
+          - { name: text, label: Text below the phases, type: rich-text }
       - { name: community, label: Community & Culture, type: object, fields: *splitSection }
-
-  - name: team
-    label: Team Page
-    type: file
-    path: src/_data/team.json
-    format: json
-    fields:
-      - { name: execTabLabel, label: First tab name, type: string }
-      - { name: execLabel, label: Small label, type: string }
-      - { name: execTitle, label: Heading, type: string }
-      - name: execMembers
-        label: Executive board members
-        type: object
-        list: true
-        fields: &member
-          - { name: name, label: Name, type: string, required: true }
-          - { name: role, label: Role, type: string }
-          - { name: photo, label: Photo, type: image }
-          - { name: photoPosition, label: Photo crop position (optional), type: string, description: 'Adjusts which part of the photo shows, e.g. "center 60%". Leave blank if unsure.' }
-          - { name: details, label: Bullet points, type: string, list: true }
-      - { name: advisoryTabLabel, label: Second tab name, type: string }
-      - { name: advisoryMembers, label: Advisory board members, type: object, list: true, fields: *member }
-      - { name: advisoryEmptyText, label: Message when advisory board is empty, type: string }
 
   - name: contact
     label: Contact Page
@@ -111,3 +111,16 @@ content:
       - { name: heading, label: Heading, type: string }
       - { name: text, label: Text, type: text }
       - { name: formspreeUrl, label: Formspree form URL (advanced), type: string, description: Where contact form submissions are sent. Only change if you set up a new Formspree form. }
+
+  - name: site
+    label: Site Settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: applyUrl, label: Apply link, type: string, required: true, description: 'Where the "Apply" menu link and "Apply Now" button go (e.g. a Google Form)' }
+      - { name: heroImage, label: Header photo, type: image, description: The large background photo at the top of every page. Use a wide, high-resolution image. }
+      - { name: name, label: Organization name, type: string, required: true }
+      - { name: shortName, label: Short name, type: string, required: true, description: Shown in browser tabs, e.g. "GTIF" }
+      - { name: tagline, label: Tagline, type: string, description: Shown when links to the site are shared }
+      - { name: footer, label: Footer lines, type: string, list: true }
